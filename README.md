@@ -15,8 +15,9 @@ PostgreSQL) have not been started yet.
 | Path | Contents |
 |---|---|
 | `design-reference/lovable-prototype/` | Finished React web prototype (TanStack Start + Tailwind). Frozen visual and functional reference — not under active development. OCR, assistant, and data are simulated. |
+| `docs/` | Migration assessment, roadmap, and progress tracking. |
 
-Additional folders (`mobile/`, `backend/`, `docs/`) are added as their work begins.
+Additional folders (`mobile/`, `backend/`) are added as their work begins.
 
 ## Running the design reference
 

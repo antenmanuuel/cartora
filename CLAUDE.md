@@ -14,9 +14,12 @@ explain new concepts in terms of Java / Spring Boot / React / SQL where it helps
 ## How to work here
 
 1. At session start: check `git status` and `git log`, read this file and
-   `docs/PROGRESS.md` (once it exists), and recommend the next logical feature.
+   `docs/PROGRESS.md`, and recommend the next logical feature. `docs/MIGRATION.md`
+   lists what to reuse from the prototype and which of its bugs not to copy.
 2. One logical feature at a time. Explain the plan and wait for approval before
-   implementing. Stop after each feature.
+   implementing. Split a large feature into small sub-steps; implement each and commit
+   it once its checks pass, then continue to the next sub-step of the same feature.
+   Stop when the feature is done.
 3. Run the relevant tests, lint, and type checks before proposing a commit. Report
    actual results, including failures.
 4. Verify current docs and compatibility before installing any dependency. Do not add
@@ -24,7 +27,11 @@ explain new concepts in terms of Java / Spring Boot / React / SQL where it helps
 
 ## Git rules
 
-- One commit per logical feature, only after the user approves the message.
+- One commit per logical sub-step. The user approves the feature plan, including its
+  commit split, up front; sub-step commits then need no separate approval.
+- The project runs over about two months of real sessions. Pace work per session
+  (one feature or a few sub-steps) and stop; history spreads out because the work
+  does. Never fake or backdate commit timestamps.
 - Commit messages are a **single line** in Conventional Commits form:
   `type(scope): imperative description`, ideally under 72 characters.
 - **No AI attribution** in commits or PRs: no Co-Authored-By trailers, no
