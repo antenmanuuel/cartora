@@ -2,8 +2,7 @@ import { Tabs } from 'expo-router';
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 import type { ColorValue } from 'react-native';
 
-import { useColorScheme } from '@/components/useColorScheme';
-import Colors from '@/constants/Colors';
+import { useThemeColors } from '@/theme';
 
 type IconName = SymbolViewProps['name'];
 
@@ -18,10 +17,14 @@ function TabIcon({ name, color }: { name: IconName; color: ColorValue }) {
  * The order here is the order in the tab bar.
  */
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  const c = useThemeColors();
 
   return (
-    <Tabs screenOptions={{ tabBarActiveTintColor: Colors[colorScheme].tint }}>
+    <Tabs
+      screenOptions={{
+        tabBarActiveTintColor: c.primary,
+        tabBarInactiveTintColor: c.mutedForeground,
+      }}>
       <Tabs.Screen
         name="index"
         options={{

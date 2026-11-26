@@ -1,6 +1,4 @@
-import { StyleSheet } from 'react-native';
-
-import { Text, View } from '@/components/Themed';
+import { Text, View } from 'react-native';
 
 type Props = {
   title: string;
@@ -10,30 +8,16 @@ type Props = {
 /** Temporary screen body used until each tab is ported from the design reference. */
 export function PlaceholderScreen({ title, description }: Props) {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title} accessibilityRole="header">
+    <View className="flex-1 items-center justify-center gap-2 bg-background p-6">
+      <Text accessibilityRole="header" className="font-display text-[22px] text-foreground">
         {title}
       </Text>
-      <Text style={styles.description}>{description}</Text>
+      <Text className="text-center font-sans text-[15px] text-muted-foreground">
+        {description}
+      </Text>
+      <View className="mt-2 rounded-full bg-primary/10 px-3 py-1">
+        <Text className="font-sans-semibold text-xs text-primary">Not built yet</Text>
+      </View>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 24,
-    gap: 8,
-  },
-  title: {
-    fontSize: 22,
-    fontWeight: '600',
-  },
-  description: {
-    fontSize: 15,
-    textAlign: 'center',
-    opacity: 0.7,
-  },
-});

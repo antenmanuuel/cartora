@@ -1,11 +1,12 @@
 import { Link, Stack } from 'expo-router';
 import { StyleSheet } from 'react-native';
 
-import { Text, View, useThemeColor } from '@/components/Themed';
+import { Text, View } from '@/components/Themed';
+import { fonts, useThemeColors } from '@/theme';
 
 /** Shown when a route (for example, a bad deep link) does not match any file in `app/`. */
 export default function NotFoundScreen() {
-  const linkColor = useThemeColor({}, 'tint');
+  const linkColor = useThemeColors().primary;
 
   return (
     <>
@@ -29,7 +30,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 20,
-    fontWeight: '600',
+    fontFamily: fonts.display.semibold,
   },
   link: {
     marginTop: 15,

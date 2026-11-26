@@ -1,50 +1,25 @@
-/**
- * Learn more about Light and Dark modes:
- * https://docs.expo.io/guides/color-schemes/
- */
 import {
   Text as DefaultText,
   View as DefaultView,
-  type TextProps as DefaultTextProps,
-  type ViewProps as DefaultViewProps,
+  type TextProps,
+  type ViewProps,
 } from 'react-native';
 
-import { useColorScheme } from './useColorScheme';
+import { fonts, useThemeColors } from '@/theme';
 
-import Colors from '@/constants/Colors';
-
-type ThemeProps = {
-  lightColor?: string;
-  darkColor?: string;
-};
-
-export type TextProps = ThemeProps & DefaultTextProps;
-export type ViewProps = ThemeProps & DefaultViewProps;
-
-export function useThemeColor(
-  props: { light?: string; dark?: string },
-  colorName: keyof typeof Colors.light & keyof typeof Colors.dark
-) {
-  const theme = useColorScheme();
-  const colorFromProps = props[theme];
-
-  if (colorFromProps) {
-    return colorFromProps;
-  } else {
-    return Colors[theme][colorName];
-  }
+/** Text in the theme's foreground color and Cartora's body typeface. */
+export function Text({ style, ...props }: TextProps) {
+  const c = useThemeColors();
+  return (
+    <DefaultText
+      style={[{ color: c.foreground, fontFamily: fonts.sans.regular }, style]}
+      {...props}
+    />
+  );
 }
 
-export function Text(props: TextProps) {
-  const { style, lightColor, darkColor, ...otherProps } = props;
-  const color = useThemeColor({ light: lightColor, dark: darkColor }, 'text');
-
-  return <DefaultText style={[{ color }, style]} {...otherProps} />;
-}
-
-export function View(props: ViewProps) {
-  const { style, lightColor, darkColor, ...otherProps } = props;
-  const backgroundColor = useThemeColor({ light: lightColor, dark: darkColor }, 'background');
-
-  return <DefaultView style={[{ backgroundColor }, style]} {...otherProps} />;
+/** View filled with the theme's background color. */
+export function View({ style, ...props }: ViewProps) {
+  const c = useThemeColors();
+  return <DefaultView style={[{ backgroundColor: c.background }, style]} {...props} />;
 }
