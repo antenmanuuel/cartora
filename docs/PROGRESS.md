@@ -1,14 +1,14 @@
 # Progress
 
-_Last updated: 2026-11-26_
+_Last updated: 2026-11-27_
 
 ## Current position
 
 - **Week:** 1
 - **Phase:** Setup
 - **Mode:** Assisted implementation
-- **Next task:** Task 4 — port the domain model and seed data (`types.ts`, analytics
-  selectors with integer cents, `seed.ts`) so Home can show real numbers
+- **Next task:** Task 5 — client data store (demo session + seed in a persisted store)
+  and the real Home dashboard built from the domain selectors
 - **Open exercise:** add a Settings stack screen (see session notes in Task 1)
 
 ## Completed
@@ -26,6 +26,9 @@ _Last updated: 2026-11-26_
 | Comment cleanup across mobile code | `ff989c9` | Tests, typecheck, lint |
 | UI primitives: MerchantAvatar, Chip, Stat, Progress, SimBadge | `2763a96` | Tests (thresholds, color stability, a11y); simulator render in light + dark |
 | Screen layout (wordmark/back header, large title, safe areas); tabs use it; template `Themed.tsx` removed | `ef3b4df` | 29 tests passing; simulator light + dark |
+| Domain types with integer minor units; `formatMoney` per currency; `lineTotal` | `cac8c72` | Unit tests (USD/EUR/JPY/KWD digits, fractional qty, refunds) |
+| Analytics: totals, date presets, trend, merchant/category/product breakdowns, restock, all scoped to one currency; median interval added | `a965c79` | Unit tests, including exact reconciliation of every breakdown |
+| Demo seed: 171 receipts (168 USD, 3 EUR, 2 refunds), 60 products, 14 merchants over six months | `4c5948f` | Determinism, integer amounts, referential integrity, reconciliation in USD and EUR; 75 tests total |
 
 ## In progress
 
@@ -35,7 +38,7 @@ None.
 
 | Area | State |
 |---|---|
-| Native app | Design system and core components done; five tabs show placeholder cards inside the real Screen layout; no data yet |
+| Native app | Design system, core components, domain model, analytics, and demo seed done (tested, not yet shown on screen); tabs still show placeholders |
 | Backend | Not started |
 | Web prototype | Complete, frozen; OCR, assistant, and data are simulated |
 
@@ -85,5 +88,11 @@ None.
 - `PressableScale` animates a wrapping `Animated.View`; NativeWind `className` did not
   apply reliably to Reanimated's animated `Pressable`.
 - Code comments are kept to short "why" notes; explanations live in docs.
+- Money is integer minor units (`MinorUnits`) everywhere in `mobile/lib/domain`. Every
+  aggregate takes a `currency` and ignores other currencies; there is no cross-currency
+  total. Line totals round once per line.
+- Categories stay a flat list on mobile; the hierarchy is a backend concern (week 3).
+- The demo seed shuffles with Fisher–Yates so it's identical under Node (tests) and
+  Hermes (device).
 - Fonts are selected by role (`font-display`, `font-sans-semibold`), not `fontWeight`,
   because each weight is a separate font family in React Native.

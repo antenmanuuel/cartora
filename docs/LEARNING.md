@@ -60,9 +60,9 @@ it lives, and the trade-off. Short on purpose: the code is the long version.
 - **Docs:** https://www.nativewind.dev/docs/getting-started/installation
 
 ### Exercise
-Change `PlaceholderScreen`'s pill to use the coral accent at 15% opacity. Which class
-would you use, and why wouldn't the same trick work for `bg-tabbar/15`? (Hint: look at
-how `tailwind.config.js` treats tokens that are already translucent.)
+Give `SimBadge` a coral background at 15% opacity. Which class would you use, and why
+wouldn't the same trick work for `bg-tabbar/15`? (Hint: look at how `tailwind.config.js`
+treats tokens that are already translucent.)
 
 ---
 
@@ -93,3 +93,32 @@ how `tailwind.config.js` treats tokens that are already translucent.)
 ### Exercise
 Add a `disabled` look to `Chip`: when `onPress` is missing, lower the opacity and expose
 `accessibilityState={{ disabled: true }}`. Write the test first.
+
+---
+
+## Money as integers, one currency at a time
+
+- **Problem:** binary floats can't represent most decimals (`0.1 + 0.2 !== 0.3`), so
+  summing prices as floats drifts and totals stop matching across screens.
+- **In Cartora:** amounts are integer *minor units* (`MinorUnits` in
+  `lib/domain/types.ts`): cents for USD, yen for JPY, fils for KWD.
+  `formatMoney` asks `Intl` how many decimals a currency uses.
+- **Rounding:** happens once, where a receipt would round: `lineTotal` for fractional
+  quantities, tax and tip in the seed. Everything after that is exact integer addition.
+- **Currencies:** every analytics query requires a `currency`. Adding USD and EUR needs an
+  exchange rate *and a date*, which is a product decision, not arithmetic.
+- **Java analogy:** like `BigDecimal` or `long cents` in a payments service, never `double`.
+- **Backend (week 3):** Postgres `NUMERIC` and Python `Decimal`.
+
+## Pure functions and reconciliation tests
+
+- `lib/domain/analytics.ts` has no React and no device APIs, so it's fast to test and
+  will be reused as the reference when the same numbers move to SQL.
+- The strongest tests check *relationships*, not single values: merchant rows, category
+  rows plus tax and tip, and trend points must each equal the overall total exactly.
+- **Determinism:** the seed uses a seeded random generator and Fisher–Yates shuffling;
+  `array.sort(() => Math.random() - 0.5)` is biased and depends on the engine's sort.
+
+### Exercise
+Add a `spendByLocation` breakdown (Costco has two locations in the seed). Write the
+reconciliation test first: its rows must sum to `sumSpend` for the same query.

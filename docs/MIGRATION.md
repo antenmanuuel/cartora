@@ -51,9 +51,10 @@ deterministic local mocks. 3 tests (vitest), all passing.
 
 | Issue | Where | Fix |
 |---|---|---|
-| Money stored and summed as floats | `analytics.ts` `round2(qty * unitPrice)` | Integer cents on mobile; `NUMERIC`/`Decimal` on backend |
-| Currencies summed together | `sumSpend` | Group totals by currency until a conversion strategy exists |
-| Typical purchase interval is a mean | `productStats` | Add median interval as the spec requires |
+| Money stored and summed as floats | `analytics.ts` `round2(qty * unitPrice)` | **Fixed on mobile** (`lib/domain`, integer minor units). Backend: `NUMERIC`/`Decimal` |
+| Currencies summed together | `sumSpend` | **Fixed on mobile**: every query takes a currency |
+| Typical purchase interval is a mean | `productStats` | **Fixed on mobile**: mean and median; restock uses median |
+| Seed shuffle uses `sort(() => r() - 0.5)` | `seed.ts` | **Fixed**: Fisher–Yates, engine-independent |
 | Merchant match is exact normalized name only | `store.ts` `saveReceipt` | Aliases, locations, fuzzy match with confidence (week 4) |
 | Hardcoded product IDs for dairy detection | `mock-ai.ts` `isDairy` | Acceptable in mock; real implementation must use categories/tags |
 | Flat, closed category union | `types.ts` | Extensible hierarchical categories (backend) |
