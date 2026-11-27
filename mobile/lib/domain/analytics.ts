@@ -1,5 +1,5 @@
 import { lineTotal } from './money';
-import type { Category, CurrencyCode, Merchant, MinorUnits, Product, Receipt } from './types';
+import type { Budget, Category, CurrencyCode, Merchant, MinorUnits, Product, Receipt } from './types';
 
 export const DAY_MS = 86_400_000;
 
@@ -41,8 +41,12 @@ export function currenciesIn(receipts: Receipt[]): CurrencyCode[] {
   return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([currency]) => currency);
 }
 
+export function receiptsIn(receipts: Receipt[], q: SpendQuery): Receipt[] {
+  return receipts.filter((r) => inScope(r, q));
+}
+
 export function sumSpend(receipts: Receipt[], q: SpendQuery): MinorUnits {
-  return receipts.filter((r) => inScope(r, q)).reduce((sum, r) => sum + receiptSpend(r, q), 0);
+  return receiptsIn(receipts, q).reduce((sum, r) => sum + receiptSpend(r, q), 0);
 }
 
 export type Period = 'week' | 'month' | 'quarter' | 'year';
@@ -112,6 +116,21 @@ export function datePreset(preset: DatePreset, now = Date.now()): Range {
     case 'last_year':
       return { start: new Date(y - 1, 0, 1).getTime(), end: new Date(y, 0, 1).getTime() };
   }
+}
+
+// Fractional change vs the previous period; null when there's nothing to compare against.
+export function periodChange(current: MinorUnits, previous: MinorUnits): number | null {
+  return previous === 0 ? null : (current - previous) / previous;
+}
+
+export type BudgetStatus = { spent: MinorUnits; remaining: MinorUnits; ratio: number };
+
+export function budgetStatus(budget: Budget, receipts: Receipt[], now = Date.now()): BudgetStatus {
+  const q: SpendQuery = { currency: budget.currency, range: periodRange('month', now).current };
+  if (budget.kind === 'category') q.category = budget.target as Category;
+  if (budget.kind === 'merchant') q.merchantId = budget.target;
+  const spent = sumSpend(receipts, q);
+  return { spent, remaining: budget.amount - spent, ratio: budget.amount === 0 ? 0 : spent / budget.amount };
 }
 
 export type TrendBucket = 'day' | 'week' | 'month';

@@ -32,7 +32,7 @@ describe('<Screen />', () => {
     );
 
     expect(screen.queryByRole('header')).toBeNull();
-    fireEvent.press(screen.getByRole('button', { name: 'Back' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Back' }));
     expect(mockBack).toHaveBeenCalledTimes(1);
   });
 });

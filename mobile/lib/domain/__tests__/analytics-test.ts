@@ -1,7 +1,9 @@
 import {
   DAY_MS,
+  budgetStatus,
   currenciesIn,
   datePreset,
+  periodChange,
   periodRange,
   productStats,
   restockSuggestions,
@@ -12,7 +14,7 @@ import {
   total,
   type SpendQuery,
 } from '../analytics';
-import type { LineItem, Merchant, Product, Receipt } from '../types';
+import type { Budget, LineItem, Merchant, Product, Receipt } from '../types';
 
 const NOW = new Date(2026, 10, 25, 12).getTime();
 const at = (daysAgo: number) => new Date(NOW - daysAgo * DAY_MS).toISOString();
@@ -159,6 +161,47 @@ describe('restockSuggestions', () => {
 
     expect(restockSuggestions(stats, NOW)).toEqual([]);
     expect(restockSuggestions(stats, NOW + 4 * DAY_MS).map((s) => s.stat.product.id)).toEqual(['milk']);
+  });
+});
+
+describe('periodChange', () => {
+  test('is the fractional change against the previous period', () => {
+    expect(periodChange(1200, 1000)).toBeCloseTo(0.2);
+    expect(periodChange(800, 1000)).toBeCloseTo(-0.2);
+  });
+
+  test('is null when there is no previous spending to compare with', () => {
+    expect(periodChange(500, 0)).toBeNull();
+  });
+});
+
+describe('budgetStatus', () => {
+  const budget = (overrides: Partial<Budget>): Budget => ({
+    id: 'b',
+    label: 'Budget',
+    kind: 'overall',
+    currency: 'USD',
+    amount: 2000,
+    ...overrides,
+  });
+
+  test('an overall budget counts this month’s spending in its currency', () => {
+    const status = budgetStatus(budget({}), receipts, NOW);
+    expect(status.spent).toBe(sumSpend(receipts, { currency: 'USD', range: periodRange('month', NOW).current }));
+    expect(status.remaining).toBe(2000 - status.spent);
+  });
+
+  test('a category budget only counts that category', () => {
+    const status = budgetStatus(budget({ kind: 'category', target: 'Dining', amount: 1000 }), receipts, NOW);
+    expect(status.spent).toBe(575);
+    expect(status.ratio).toBeCloseTo(0.575);
+  });
+
+  test('a merchant budget can go over', () => {
+    const status = budgetStatus(budget({ kind: 'merchant', target: 'm_tj', amount: 1000 }), receipts, NOW);
+    expect(status.spent).toBe(979 + 878 + 449 - 449);
+    expect(status.remaining).toBeLessThan(0);
+    expect(status.ratio).toBeGreaterThan(1);
   });
 });
 

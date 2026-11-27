@@ -18,7 +18,7 @@ describe('<Row />', () => {
     await render(<Row title="Settings" subtitle="Theme, currency" onPress={onPress} />);
 
     const button = screen.getByRole('button', { name: 'Settings, Theme, currency' });
-    fireEvent.press(button);
+    await fireEvent.press(button);
 
     expect(onPress).toHaveBeenCalledTimes(1);
   });

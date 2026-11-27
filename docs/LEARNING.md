@@ -122,3 +122,29 @@ Add a `disabled` look to `Chip`: when `onPress` is missing, lower the opacity an
 ### Exercise
 Add a `spendByLocation` breakdown (Costco has two locations in the seed). Write the
 reconciliation test first: its rows must sum to `sumSpend` for the same query.
+
+---
+
+## Client state with Zustand
+
+- **What it is:** a tiny store outside React. Components subscribe to *slices* with a
+  selector, `useDataStore((s) => s.receipts)`, and re-render only when that slice changes
+  (compared by reference).
+- **In Cartora:** `lib/store/data-store.ts` holds the demo dataset; derived values are
+  computed with `useMemo` in hooks (`lib/store/selectors.ts`), never stored, so there is
+  one source of truth.
+- **Selector pitfall:** returning a new object or array from a selector
+  (`s => s.receipts.filter(...)`) creates a new reference every time and re-renders on
+  every store change. Select the raw slice, then derive with `useMemo`.
+- **Later:** server data moves to TanStack Query (week 3); Zustand keeps client-only state.
+- **Spring analogy:** like a singleton bean holding state, with observers on fields.
+
+## Async interactions in RNTL 14
+
+- `render` and `fireEvent` both return promises; `await` them so React finishes the
+  state update before you assert. Without it, `onPress` mocks still fire (synchronous)
+  but the UI hasn't re-rendered, which is how the Week/Month test first failed.
+
+### Exercise
+`RestockSuggestions` returns `null` when there is nothing to suggest. Write a test that
+renders it with an empty `stats` array and asserts the section title is absent.

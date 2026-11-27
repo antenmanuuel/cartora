@@ -7,8 +7,8 @@ _Last updated: 2026-11-27_
 - **Week:** 1
 - **Phase:** Setup
 - **Mode:** Assisted implementation
-- **Next task:** Task 5 — client data store (demo session + seed in a persisted store)
-  and the real Home dashboard built from the domain selectors
+- **Next task:** Task 6 — Receipts tab: receipt library with search, date/merchant
+  filters and sorting, plus the receipt detail screen (makes receipt rows tappable)
 - **Open exercise:** add a Settings stack screen (see session notes in Task 1)
 
 ## Completed
@@ -29,6 +29,10 @@ _Last updated: 2026-11-27_
 | Domain types with integer minor units; `formatMoney` per currency; `lineTotal` | `cac8c72` | Unit tests (USD/EUR/JPY/KWD digits, fractional qty, refunds) |
 | Analytics: totals, date presets, trend, merchant/category/product breakdowns, restock, all scoped to one currency; median interval added | `a965c79` | Unit tests, including exact reconciliation of every breakdown |
 | Demo seed: 171 receipts (168 USD, 3 EUR, 2 refunds), 60 products, 14 merchants over six months | `4c5948f` | Determinism, integer amounts, referential integrity, reconciliation in USD and EUR; 75 tests total |
+| Demo data store (Zustand, in memory) + `budgetStatus`, `periodChange`, `receiptsIn` | `41db1b3` | Unit tests |
+| Home: header with "Demo data" label, greeting, spending summary (week/month, change vs previous, receipt/merchant counts) | `724da44` | Component tests; simulator light + dark; Hermes formats `$1,085.89` correctly |
+| Home: quick actions, monthly budget card, recent receipts | `d8ae9e5` | Tests; simulator: budget spend equals summary month spend |
+| Home: restock suggestions (labelled as estimates), usuals carousel ("last paid"), Ask Cartora prompts | `b3d866c` | 87 tests passing; simulator light + dark |
 
 ## In progress
 
@@ -38,7 +42,7 @@ None.
 
 | Area | State |
 |---|---|
-| Native app | Design system, core components, domain model, analytics, and demo seed done (tested, not yet shown on screen); tabs still show placeholders |
+| Native app | Home is real and driven by the demo seed; Receipts, Analytics, Lists, Assistant tabs are still placeholders |
 | Backend | Not started |
 | Web prototype | Complete, frozen; OCR, assistant, and data are simulated |
 
@@ -56,6 +60,13 @@ None.
   (no usages); likely a dependency or Expo Go. Recheck in a dev build.
 - npm 11 blocked the install script of `fsevents` (optional macOS watcher, ships
   prebuilt). Left blocked intentionally.
+- Home omits, until their features exist: the trend sparkline (needs a chart library),
+  the Scan quick action, "add to list" on restock rows, the bell and profile buttons,
+  and tapping a receipt row to open it.
+- Restock ranking (ported from the prototype) surfaces items long overdue, e.g. 45 days
+  since a "every 11 days" purchase, which more likely means the user stopped buying it.
+  Revisit with documented scoring in week 5.
+- Demo data is in memory; nothing persists across launches yet.
 - Cards and the header are opaque; the prototype's frosted-glass blur and floating tab
   bar are not ported yet.
 - npm also blocks `@parcel/watcher`'s install script (optional, ships prebuilt). Left

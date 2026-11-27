@@ -16,7 +16,7 @@ describe('<Chip />', () => {
     const chip = screen.getByRole('button', { name: 'Last 30 days' });
     expect(chip).not.toBeSelected();
 
-    fireEvent.press(chip);
+    await fireEvent.press(chip);
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 });
