@@ -16,23 +16,23 @@ _Last updated: 2026-11-27_
 | Feature | Commit | Verified by |
 |---|---|---|
 | Repository initialized; prototype imported to `design-reference/lovable-prototype/` | `40d5de3` | Prototype tests 3/3 passing from new location |
-| Migration assessment, roadmap, progress docs | `834ff7c` | — |
-| Expo project initialized in `mobile/` (SDK 58, RN 0.88.1, React 19.3, `tabs` template trimmed to five placeholder tabs) | `1952fa2` | `npm run typecheck` and `npm run lint` clean; bundled and ran in Expo Go on iOS Simulator (iPhone 18 Pro) in light and dark mode |
-| Design tokens: 33 colors × light/dark generated from the prototype's OKLCH CSS (`npm run generate:colors`) | `ce03db2` | Generated hex matches the hex annotations in `styles.css` (two values differ by 1/255 from rounding); simulator light + dark |
-| Fonts: Bricolage Grotesque (display) + Instrument Sans (body), 7 weights, splash held until loaded | `ce811c4` | Simulator screenshots show both typefaces in titles, body, tab labels |
-| NativeWind 4.2.7 (Tailwind 3.4) with token classes switched via CSS variables | `ea58d1f`, `58163d1` | Simulator: classes, font roles, `bg-primary/10` opacity modifier, light/dark switching all render |
-| Jest 30 + jest-expo + React Native Testing Library 14; `initials` ported with Unicode and store-number fix | `c53e369` | `npm test` |
-| UI primitives: PressableScale, Card, List, Row, Section (Lucide icons) | `50d8a3f` | Tests; simulator render in light + dark |
-| Comment cleanup across mobile code | `ff989c9` | Tests, typecheck, lint |
-| UI primitives: MerchantAvatar, Chip, Stat, Progress, SimBadge | `2763a96` | Tests (thresholds, color stability, a11y); simulator render in light + dark |
-| Screen layout (wordmark/back header, large title, safe areas); tabs use it; template `Themed.tsx` removed | `ef3b4df` | 29 tests passing; simulator light + dark |
-| Domain types with integer minor units; `formatMoney` per currency; `lineTotal` | `cac8c72` | Unit tests (USD/EUR/JPY/KWD digits, fractional qty, refunds) |
-| Analytics: totals, date presets, trend, merchant/category/product breakdowns, restock, all scoped to one currency; median interval added | `a965c79` | Unit tests, including exact reconciliation of every breakdown |
-| Demo seed: 171 receipts (168 USD, 3 EUR, 2 refunds), 60 products, 14 merchants over six months | `4c5948f` | Determinism, integer amounts, referential integrity, reconciliation in USD and EUR; 75 tests total |
-| Demo data store (Zustand, in memory) + `budgetStatus`, `periodChange`, `receiptsIn` | `41db1b3` | Unit tests |
-| Home: header with "Demo data" label, greeting, spending summary (week/month, change vs previous, receipt/merchant counts) | `724da44` | Component tests; simulator light + dark; Hermes formats `$1,085.89` correctly |
-| Home: quick actions, monthly budget card, recent receipts | `d8ae9e5` | Tests; simulator: budget spend equals summary month spend |
-| Home: restock suggestions (labelled as estimates), usuals carousel ("last paid"), Ask Cartora prompts | `b3d866c` | 87 tests passing; simulator light + dark |
+| Migration assessment, roadmap, progress docs | `49270d7` | — |
+| Expo project initialized in `mobile/` (SDK 58, RN 0.88.1, React 19.3, `tabs` template trimmed to five placeholder tabs) | `b4d81f8` | `npm run typecheck` and `npm run lint` clean; bundled and ran in Expo Go on iOS Simulator (iPhone 18 Pro) in light and dark mode |
+| Design tokens: 33 colors × light/dark generated from the prototype's OKLCH CSS (`npm run generate:colors`) | `8d9b58c` | Generated hex matches the hex annotations in `styles.css` (two values differ by 1/255 from rounding); simulator light + dark |
+| Fonts: Bricolage Grotesque (display) + Instrument Sans (body), 7 weights, splash held until loaded | `8d9b58c` | Simulator screenshots show both typefaces in titles, body, tab labels |
+| NativeWind 4.2.7 (Tailwind 3.4) with token classes switched via CSS variables | `8d9b58c` | Simulator: classes, font roles, `bg-primary/10` opacity modifier, light/dark switching all render |
+| Jest 30 + jest-expo + React Native Testing Library 14; `initials` ported with Unicode and store-number fix | `abaca89` | `npm test` |
+| UI primitives: PressableScale, Card, List, Row, Section (Lucide icons) | `06ad7d0` | Tests; simulator render in light + dark |
+| Comment cleanup across mobile code | `06ad7d0` | Tests, typecheck, lint |
+| UI primitives: MerchantAvatar, Chip, Stat, Progress, SimBadge | `06ad7d0` | Tests (thresholds, color stability, a11y); simulator render in light + dark |
+| Screen layout (wordmark/back header, large title, safe areas); tabs use it; template `Themed.tsx` removed | `06ad7d0` | 29 tests passing; simulator light + dark |
+| Domain types with integer minor units; `formatMoney` per currency; `lineTotal` | `0ee2550` | Unit tests (USD/EUR/JPY/KWD digits, fractional qty, refunds) |
+| Analytics: totals, date presets, trend, merchant/category/product breakdowns, restock, all scoped to one currency; median interval added | `0ee2550` | Unit tests, including exact reconciliation of every breakdown |
+| Demo seed: 171 receipts (168 USD, 3 EUR, 2 refunds), 60 products, 14 merchants over six months | `0ee2550` | Determinism, integer amounts, referential integrity, reconciliation in USD and EUR; 75 tests total |
+| Demo data store (Zustand, in memory) + `budgetStatus`, `periodChange`, `receiptsIn` | `3136f48` | Unit tests |
+| Home: header with "Demo data" label, greeting, spending summary (week/month, change vs previous, receipt/merchant counts) | `3136f48` | Component tests; simulator light + dark; Hermes formats `$1,085.89` correctly |
+| Home: quick actions, monthly budget card, recent receipts | `3136f48` | Tests; simulator: budget spend equals summary month spend |
+| Home: restock suggestions (labelled as estimates), usuals carousel ("last paid"), Ask Cartora prompts | `3136f48` | 87 tests passing; simulator light + dark |
 
 ## In progress
 
