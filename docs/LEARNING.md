@@ -63,3 +63,33 @@ it lives, and the trade-off. Short on purpose: the code is the long version.
 Change `PlaceholderScreen`'s pill to use the coral accent at 15% opacity. Which class
 would you use, and why wouldn't the same trick work for `bg-tabbar/15`? (Hint: look at
 how `tailwind.config.js` treats tokens that are already translucent.)
+
+---
+
+## Testing React Native components (Jest + RNTL)
+
+- **Setup:** `jest-expo` preset mocks Expo's native modules. React Native Testing Library
+  renders components without a device; in v14 `render` is async (`await render(...)`).
+- **Query like a user:** `getByRole('button', { name: 'Settings' })` over `testID`. Role
+  queries only find *accessible* elements, which is how the test caught `Progress` being
+  invisible to VoiceOver until it got `accessible`.
+- **What Jest can't see:** layout. The broken pressable row (3b) passed every test and
+  only showed up in the simulator. Check visual changes on a device.
+- **Native-only libraries in Jest:** Reanimated 4 needs its resolver and `setUpTests()`;
+  ESM-only packages need `transformIgnorePatterns` or a CommonJS `moduleNameMapper`.
+- **Run:** `npm test`, or `npm run test:watch` while editing.
+- **Docs:** https://docs.expo.dev/develop/unit-testing/ ·
+  https://callstack.github.io/react-native-testing-library/
+
+## Animations on the UI thread (Reanimated)
+
+- `useSharedValue` holds a value that lives on the UI thread; `useAnimatedStyle` maps it
+  to style without re-rendering React. `withTiming` animates it.
+- Use `.get()` / `.set()` instead of `.value`: the React Compiler lint rule assumes
+  values aren't mutated behind its back.
+- Respect Reduce Motion with `useReducedMotion()`.
+- **In Cartora:** `components/ui/PressableScale.tsx` (press feedback for rows and chips).
+
+### Exercise
+Add a `disabled` look to `Chip`: when `onPress` is missing, lower the opacity and expose
+`accessibilityState={{ disabled: true }}`. Write the test first.

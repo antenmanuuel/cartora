@@ -6,22 +6,17 @@ import { useThemeColors } from '@/theme';
 
 type IconName = SymbolViewProps['name'];
 
-/** Tab icon: SF Symbols on iOS, Material Symbols on Android. Replaced by Lucide in a later step. */
 function TabIcon({ name, color }: { name: IconName; color: ColorValue }) {
   return <SymbolView name={name} tintColor={color} size={26} />;
 }
 
-/**
- * Tab layout. Each <Tabs.Screen name="..."> matches a file in this folder:
- * `index` → index.tsx, `receipts` → receipts.tsx, and so on.
- * The order here is the order in the tab bar.
- */
 export default function TabLayout() {
   const c = useThemeColors();
 
   return (
     <Tabs
       screenOptions={{
+        headerShown: false,
         tabBarActiveTintColor: c.primary,
         tabBarInactiveTintColor: c.mutedForeground,
       }}>

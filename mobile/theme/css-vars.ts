@@ -2,16 +2,8 @@ import { vars } from 'nativewind';
 
 import { colors, type ColorScheme } from './colors';
 
-/**
- * CSS variables behind NativeWind's color classes (see tailwind.config.js).
- *
- * Applied once at the root view; switching the object swaps every `bg-*`, `text-*`,
- * and `border-*` color at once, so one class works in both light and dark mode.
- *
- * Opaque tokens become "R G B" channels so Tailwind opacity modifiers (`bg-primary/10`)
- * work. Tokens that are translucent in either scheme stay as hex-with-alpha. Keep this
- * rule in sync with `isOpaque` in tailwind.config.js.
- */
+// Opaque tokens become "R G B" channels so opacity modifiers (bg-primary/10) work.
+// Keep isOpaque in sync with tailwind.config.js.
 const isOpaque = (token: keyof typeof colors.light) =>
   colors.light[token].length === 7 && colors.dark[token].length === 7;
 

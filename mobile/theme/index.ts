@@ -3,21 +3,23 @@ import { DarkTheme, DefaultTheme, type Theme } from 'expo-router';
 import { useColorScheme } from '@/components/useColorScheme';
 
 import { colors, type ColorScheme } from './colors';
+import { shadows } from './shadows';
 import { fonts } from './typography';
 
+export { withAlpha } from './color-utils';
 export { colors, type ColorScheme, type ColorToken } from './colors';
 export { cssVars } from './css-vars';
+export { shadows } from './shadows';
 export { fontAssets, fonts } from './typography';
 
-/** The active color palette for the current light/dark setting. */
 export function useThemeColors() {
   return colors[useColorScheme()];
 }
 
-/**
- * Maps Cartora tokens onto React Navigation's theme, so headers, tab bars, and screen
- * backgrounds that the navigator draws itself also use our palette and typefaces.
- */
+export function useThemeShadows() {
+  return shadows[useColorScheme()];
+}
+
 export function navigationTheme(scheme: ColorScheme): Theme {
   const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
   const c = colors[scheme];

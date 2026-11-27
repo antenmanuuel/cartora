@@ -1,14 +1,5 @@
 #!/usr/bin/env node
-/**
- * Generates mobile/theme/colors.ts and colors.json from the design reference's CSS tokens.
- *
- * The prototype defines colors as CSS custom properties in OKLCH. React Native has no
- * CSS variables and no oklch() support, so we convert each token to sRGB hex once,
- * at build time, and commit the result. colors.ts is for app code; colors.json is read
- * by tailwind.config.js (plain Node, which cannot import TypeScript).
- *
- * Usage: node scripts/generate-colors.mjs   (from mobile/)
- */
+// Converts the design reference's OKLCH tokens to hex for React Native (no oklch() support).
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,7 +9,7 @@ const SOURCE = resolve(here, '../../design-reference/lovable-prototype/src/style
 const OUTPUT = resolve(here, '../theme/colors.ts');
 const OUTPUT_JSON = resolve(here, '../theme/colors.json');
 
-/** Tokens the native app uses. Web-only tokens (sidebar-*, popover, shadows) are skipped. */
+// Web-only tokens (sidebar-*, popover, shadows) are skipped.
 const TOKENS = [
   'background', 'foreground', 'card', 'card-foreground',
   'primary', 'primary-foreground', 'secondary', 'secondary-foreground',
@@ -30,7 +21,7 @@ const TOKENS = [
   'on-fill', 'tabbar', 'glass', 'glass-strong', 'glass-border',
 ];
 
-/** OKLCH → sRGB, per Björn Ottosson's OKLab reference matrices. Out-of-gamut values are clipped. */
+// OKLab matrices from Björn Ottosson; out-of-gamut values are clipped.
 function oklchToRgb(L, C, hDeg) {
   const h = (hDeg * Math.PI) / 180;
   const a = C * Math.cos(h);
@@ -64,7 +55,6 @@ function parseOklch(value) {
   return hex;
 }
 
-/** Reads `--name: value;` declarations from the first block matching `selector {`. */
 function readBlock(css, selector) {
   const start = css.indexOf(`${selector} {`);
   if (start === -1) throw new Error(`Selector not found: ${selector}`);
